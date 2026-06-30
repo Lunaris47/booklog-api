@@ -1,5 +1,6 @@
 package com.jesse.booklog.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
@@ -9,6 +10,7 @@ import java.time.LocalDateTime;
 @Table(name = "users")
 public class User {
 
+    /** Auto-incremented primary key */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -19,6 +21,8 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
+    /** Password is accepted on input but never returned in API responses */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(nullable = false)
     private String password;
 
