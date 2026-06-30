@@ -42,6 +42,20 @@ public class BookService {
     }
 
     /**
+     * Searches books by title keyword for the authenticated user.
+     *
+     * @param username the authenticated user's username
+     * @param query    the search keyword
+     * @return list of books whose titles contain the keyword
+     */
+    public List<Book> searchBooks(String username, String query) {
+        User user = getUser(username);
+        return bookRepository.findByUserIdAndTitleContainingIgnoreCase(
+                user.getId(), query
+        );
+    }
+
+    /**
      * Adds a new book to the authenticated user's library.
      *
      * @param username  the authenticated user's username

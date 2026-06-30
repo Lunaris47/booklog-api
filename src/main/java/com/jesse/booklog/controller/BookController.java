@@ -47,6 +47,26 @@ public class BookController {
     }
 
     /**
+     * Searches the authenticated user's books by title keyword.
+     * GET /api/books/search?query=dune
+     *
+     * @param principal the authenticated user
+     * @param query     the search keyword to match against book titles
+     * @return list of matching books
+     */
+    @GetMapping("/search")
+    public ResponseEntity<List<Book>> searchBooks(
+            Principal principal,
+            @RequestParam String query) {
+        try {
+            List<Book> books = bookService.searchBooks(principal.getName(), query);
+            return ResponseEntity.ok(books);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
+    /**
      * Adds a new book to the authenticated user's library.
      * POST /api/books
      *
